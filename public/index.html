@@ -56,12 +56,12 @@ nav a[aria-current]{color:var(--acc);border-color:var(--acc)}
 #sea{display:grid;grid-template-columns:repeat(12,1fr);gap:4px}#sea i{height:16px;background:var(--field)}#sea i.p{background:var(--acc)}#sea i.n{background:var(--gold)}
 .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.seg button{padding:8px 4px}
 fieldset{border:0;padding:0;margin:0 0 16px}legend{font-weight:700;padding:0;margin-bottom:8px}
-#sugP{color:var(--gold);font-weight:700}#sug{font:400 clamp(34px,3.4vw,40px)/1 'VT323','Chakra Petch',system-ui,sans-serif;margin:4px 0 16px}
+input.mn{width:66px;min-height:36px;padding:4px 6px;display:inline-block}#sugP{color:var(--gold);font-weight:700}#sug{font:400 clamp(34px,3.4vw,40px)/1 'VT323','Chakra Petch',system-ui,sans-serif;margin:4px 0 16px}
 @media(min-width:660px){#hud{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#info{grid-column:1/-1}}
 @media(min-width:1060px){#hud{grid-template-columns:minmax(0,3fr) minmax(0,5fr) minmax(0,4fr)}#info{grid-column:auto}}
 </style>
 <div class="in" id="hud">
-<div class="pan" id="info"><h1 id="date">Aujourd'hui</h1><p id="seaLine"></p><div id="sea" aria-hidden="true"></div><p class="mute small" id="xpL"></p></div>
+<div class="pan" id="info"><h1 id="date">Aujourd'hui</h1><p id="seaLine"></p><div id="sea" aria-hidden="true"></div><p id="tmL" style="font-weight:700"></p><p class="mute small" id="xpL"></p><div><button data-a="hard" id="hard">Semaine difficile</button></div></div>
 <svg id="core" viewBox="0 0 520 400" role="img" aria-labelledby="xpL"></svg>
 <div class="pan">
 <fieldset><legend>J'ai combien de temps ?</legend><div class="seg" id="segT"><button data-t="5">5 min</button><button data-t="20">20 min</button><button data-t="60">60 min</button></div></fieldset>
@@ -69,10 +69,11 @@ fieldset{border:0;padding:0;margin:0 0 16px}legend{font-weight:700;padding:0;mar
 <div aria-live="polite"><div id="sugP"></div><div id="sug"></div>
 <div class="row"><button class="main" data-a="sugAdd">Accepter la quête</button><button data-a="sugDone">C'est fait</button><button class="plain" data-a="sugNext">Autre idée</button></div></div>
 </div></div>
+<div class="in" id="late" hidden style="padding-top:16px"><div class="pan"><h2>Il te manque encore</h2><div class="row" id="lateL"></div></div></div>
 <div class="in cols">
 <div><h2>Quêtes du jour</h2><p class="mute" id="qCount"></p>
 <div id="qList"></div>
-<form id="qForm" class="row" style="margin-top:14px"><input id="qText" class="grow" style="width:auto" maxlength="120" aria-label="Nouvelle quête" placeholder="Marcher jusqu'au parc"><select id="qPil" aria-label="Pilier" style="width:auto"></select><button>Ajouter</button></form>
+<form id="qForm" class="row" style="margin-top:14px"><input id="qText" class="grow" style="width:auto" maxlength="120" aria-label="Nouvelle quête" placeholder="Marcher jusqu'au parc"><select id="qPil" aria-label="Pilier" style="width:auto"></select><span class="row" style="gap:6px"><input id="qMin" type="number" min="1" max="600" value="20" aria-label="Minutes" style="width:76px">min</span><button>Ajouter</button></form>
 <p class="err" id="qErr" role="alert"></p>
 <div class="row"><button class="plain" data-a="carry" id="carry">Reprendre les quêtes d'hier</button><button data-a="rest" id="rest">Journée de repos</button></div></div>
 <div><h2>Une ligne pour toi</h2>
@@ -126,7 +127,7 @@ fieldset{border:0;padding:0;margin:0 0 16px}legend{font-weight:700;padding:0;mar
 <section id="saison" hidden>
 <div class="top"><div class="in"><h1>Ma saison</h1><p style="margin:8px 0 0">Douze semaines, un objectif, deux piliers en focus. Les quatre autres restent en mode maintien.</p></div></div>
 <div class="in cols"><form id="seaF"><label class="f">Mon objectif de saison<input id="sG" maxlength="120" placeholder="Courir 5 km sans arrêter"></label><label class="f">Début<input id="sS" type="date"></label>
-<fieldset><legend>Mes deux piliers en focus</legend><div id="sF" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px"></div></fieldset><button class="main">Enregistrer ma saison</button><p class="err" id="sE" role="alert"></p></form>
+<fieldset><legend>Mes deux piliers en focus</legend><div id="sF" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px"></div></fieldset><label class="f">Mon temps par jour, en minutes<input id="sM" type="number" min="10" max="600" step="5"></label><p class="mute small" id="sPlan" aria-live="polite"></p><button class="main">Enregistrer ma saison</button><p class="err" id="sE" role="alert"></p></form>
 <div><h2>Mes idées d'actions</h2><p class="mute">C'est là que pige le bouton « J'ai combien de temps ».</p>
 <form id="aF"><label class="f">Nouvelle action<input id="aT" maxlength="100" placeholder="Pratiquer un accord de guitare"></label><div class="row"><select id="aP" aria-label="Pilier" class="grow" style="width:auto"></select><select id="aM" aria-label="Temps" style="width:auto"><option value="5">5 min</option><option value="20" selected>20 min</option><option value="60">60 min</option></select><select id="aE" aria-label="Énergie demandée" style="width:auto"><option value="0">À plat</option><option value="1" selected>Correct</option><option value="2">En feu</option></select><button>Ajouter</button></div><p class="err" id="aErr" role="alert"></p></form>
 <label class="f">Voir le pilier<select id="aV"></select></label><div id="aL"></div></div>
