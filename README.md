@@ -26,12 +26,14 @@ Le *Client Secret* va seulement dans Supabase, jamais dans ce dépôt.
 Dans `public/config.js`, mets l'adresse du projet et sa clé **publishable** (ou `anon`).
 Ces deux valeurs sont publiques. N'y mets jamais la clé `secret` ou `service_role`.
 
-### 4. Cloudflare Pages
-Connecte ce dépôt avec ces réglages :
+### 4. Cloudflare Workers
+`wrangler.jsonc` publie le dossier `public/`. Le nom du Worker doit être `betterself`, comme dans ce fichier.
 
-- Framework preset : **None**
+Dans Cloudflare, ouvre le Worker **betterself**, puis **Settings > Builds**, et connecte ce dépôt :
+
+- Branche : **main**
 - Build command : *vide*
-- Build output directory : **public**
+- Deploy command : `npx wrangler deploy`
 
 Chaque push sur `main` met ensuite le site à jour.
 
@@ -39,7 +41,7 @@ Chaque push sur `main` met ensuite le site à jour.
 Dans Supabase, **Authentication > URL Configuration** :
 
 - *Site URL* : l'adresse finale, par exemple `https://hub.exemple.com`
-- *Redirect URLs* : la même adresse avec `/` à la fin, plus celle en `.pages.dev` si tu l'utilises
+- *Redirect URLs* : la même adresse avec `/` à la fin, plus celle en `.workers.dev` si tu l'utilises
 
 ### 6. Test à deux
 1. Connecte-toi, ouvre **Duo**, entre ton nom et envoie le lien d'invitation.

@@ -1,0 +1,7 @@
+{
+  // Worker sans code : Cloudflare sert seulement le dossier public/.
+  // "name" doit être identique au nom du Worker dans Cloudflare.
+  "name": "betterself",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./public" }
+}
