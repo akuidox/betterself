@@ -36,7 +36,7 @@ label.f{display:block;font-weight:700;margin-bottom:14px}label.f>input,label.f>t
 .err{color:#ff9d9d;font-weight:700;min-height:1.5em;margin:6px 0 0}
 #bar{background:var(--acc);color:var(--on);padding:12px 0;font-weight:500}
 nav{position:fixed;inset:auto 0 0;z-index:5;background:#061018;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0)}
-nav .in{display:grid;grid-template-columns:repeat(4,1fr);max-width:640px;padding:0 6px}
+nav .in{display:grid;align-items:center;grid-template-columns:1.35fr 1fr 1fr 1fr auto;max-width:640px;padding:0 6px}
 nav a{display:grid;place-items:center;min-height:60px;color:var(--mute);text-decoration:none;font-weight:700;font-size:15px;border-top:4px solid transparent}
 nav a[aria-current]{color:var(--acc);border-color:var(--acc)}
 #toast{border:1.5px solid var(--gold);position:fixed;left:50%;bottom:78px;transform:translateX(-50%);z-index:6;background:#1c1705;color:var(--gold);border-radius:3px;padding:8px 16px;font-weight:700;display:flex;gap:12px;align-items:center;width:max-content;max-width:calc(100% - 24px)}#toast button{color:inherit;border-color:currentColor;min-height:36px;padding:4px 10px}
@@ -45,7 +45,7 @@ nav a[aria-current]{color:var(--acc);border-color:var(--acc)}
 </style></head><body>
 <div id="bar" role="status"><div class="in" id="barT">Ouverture de ton espace…</div></div>
 
-<section id="login" hidden><div class="in" style="display:grid;place-items:center;min-height:80vh"><div class="pan" style="max-width:460px"><h1>BetterSelf</h1><p style="margin:12px 0 20px" id="loginT">Tes quêtes du jour, six piliers à faire progresser et un défi avec un ami.</p><button class="main" id="loginB">Continuer avec Discord</button><p class="err" id="loginE" role="alert"></p></div></div></section>
+<section id="login" hidden><div class="in" style="display:grid;place-items:center;min-height:80vh"><div class="pan" style="max-width:460px"><h1>BetterSelf</h1><p style="margin:12px 0 20px" id="loginT">Tes quêtes du jour, six piliers à faire progresser et un défi avec un ami.</p><button class="main" id="loginB">Continuer avec Discord</button><button class="lang plain" style="margin-top:8px;align-self:center">EN</button><p class="err" id="loginE" role="alert"></p></div></div></section>
 <main hidden>
 <section id="aujourdhui">
 <style>
@@ -133,8 +133,8 @@ fieldset{border:0;padding:0;margin:0 0 16px}legend{font-weight:700;padding:0;mar
 <div><h2>Mon compte</h2><p class="mute" id="who"></p><div class="row"><button data-a="export">Exporter mes données</button><button data-a="logout">Me déconnecter</button></div></div></div>
 </section>
 </main>
-<nav aria-label="Sections" hidden><div class="in"><a href="#aujourdhui">Aujourd'hui</a><a href="#duo">Duo</a><a href="#semaine">Semaine</a><a href="#saison">Saison</a></div></nav>
-<div id="toast" role="status" hidden><span></span><button data-a="undo">Annuler</button></div>
+<nav aria-label="Sections" hidden><div class="in"><a href="#aujourdhui">Aujourd'hui</a><a href="#duo">Duo</a><a href="#semaine">Semaine</a><a href="#saison">Saison</a><button class="lang" style="padding:4px 10px">EN</button></div></nav>
+<div id="toast" role="status" hidden><span></span><button data-a="undo">Défaire</button></div>
 
 <script src="/supabase.js"></script>
 <script src="/config.js"></script>
