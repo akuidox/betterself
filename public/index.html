@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="fr-CA"><head><meta charset="utf-8">
+<title>BetterSelf</title>
+<meta name="description" content="Quêtes du jour, six piliers et défis à deux.">
+<meta name="theme-color" content="#040a0f">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:'Chakra Petch';font-weight:400;font-display:swap;src:url(/fonts/chakra-400.woff2) format('woff2')}
+@font-face{font-family:'Chakra Petch';font-weight:500;font-display:swap;src:url(/fonts/chakra-500.woff2) format('woff2')}
+@font-face{font-family:'Chakra Petch';font-weight:700;font-display:swap;src:url(/fonts/chakra-700.woff2) format('woff2')}
+@font-face{font-family:'VT323';font-weight:400;font-display:swap;src:url(/fonts/vt323-400.woff2) format('woff2')}
+:root{color-scheme:dark;--bg:#040a0f;--pan:#08151d;--ink:#e2f7fc;--mute:#93b7c2;--line:#1c4452;--acc:#4fe0ff;--on:#03141b;--field:#0e2732;--gold:#ffc94d}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:repeating-linear-gradient(#ffffff05 0 1px,#0000 1px 4px),var(--bg);color:var(--ink);font:16px/1.5 'Chakra Petch',system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+h1,h2,h3{font-family:'VT323','Chakra Petch',system-ui,sans-serif;line-height:1.1;margin:0}h1,h2,h3{font-weight:400}h1{font-size:clamp(42px,5vw,52px);line-height:.95}h2{font-size:33px;margin-bottom:12px;color:var(--acc)}h3{font-size:26px}
+p{margin:0 0 12px;max-width:65ch}.mute{color:var(--mute)}.small{font-size:14px}
+.in{width:min(1240px,100%);margin:auto;padding:0 16px}
+button,input,textarea,select{font:inherit;color:inherit}
+button,.btn{min-height:44px;padding:8px 16px;border:1.5px solid var(--acc);border-radius:3px;background:#4fe0ff12;color:var(--acc);font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}
+button.main,button[aria-pressed=true]{background:var(--acc);color:var(--on)}
+button.plain{border-color:transparent;background:none;padding:8px 10px}
+input:not([type=checkbox]),textarea,select{width:100%;min-height:44px;padding:10px 12px;border:1.5px solid #2f6577;border-radius:3px;background:var(--bg)}
+textarea{resize:vertical;min-height:76px;display:block}
+input[type=checkbox]{width:24px;height:24px;accent-color:var(--gold);flex:none;margin:0}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+label.f{display:block;font-weight:700;margin-bottom:14px}label.f>input,label.f>textarea,label.f>select{font-weight:400;margin-top:6px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.grow{flex:1 1 180px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;padding-block:16px 32px}
+.cols>*,.pan,#join{--c:linear-gradient(var(--acc),var(--acc));background:var(--c) 0 0/18px 2px,var(--c) 0 0/2px 18px,var(--c) 100% 0/18px 2px,var(--c) 100% 0/2px 18px,var(--c) 0 100%/18px 2px,var(--c) 0 100%/2px 18px,var(--c) 100% 100%/18px 2px,var(--c) 100% 100%/2px 18px,var(--pan);background-repeat:no-repeat;border:1px solid var(--line);padding:20px}
+.item{display:flex;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.item>span{flex:1;overflow-wrap:anywhere}.item small{display:block;color:var(--mute);font-size:14px}.done>span{color:var(--mute);text-decoration:line-through}.done small{text-decoration:none}
+.bar{height:16px;background:var(--field);overflow:hidden;-webkit-mask:repeating-linear-gradient(90deg,#000 0 9px,#0000 9px 12px);mask:repeating-linear-gradient(90deg,#000 0 9px,#0000 9px 12px)}.bar i{display:block;height:100%;background:var(--acc)}
+.err{color:#ff9d9d;font-weight:700;min-height:1.5em;margin:6px 0 0}
+#bar{background:var(--acc);color:var(--on);padding:12px 0;font-weight:500}
+nav{position:fixed;inset:auto 0 0;z-index:5;background:#061018;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0)}
+nav .in{display:grid;grid-template-columns:repeat(4,1fr);max-width:640px;padding:0 6px}
+nav a{display:grid;place-items:center;min-height:60px;color:var(--mute);text-decoration:none;font-weight:700;font-size:15px;border-top:4px solid transparent}
+nav a[aria-current]{color:var(--acc);border-color:var(--acc)}
+#toast{border:1.5px solid var(--gold);position:fixed;left:50%;bottom:78px;transform:translateX(-50%);z-index:6;background:#1c1705;color:var(--gold);border-radius:3px;padding:8px 16px;font-weight:700;display:flex;gap:12px;align-items:center;width:max-content;max-width:calc(100% - 24px)}#toast button{color:inherit;border-color:currentColor;min-height:36px;padding:4px 10px}
+.top{border-bottom:1px solid var(--line);background:linear-gradient(90deg,#0f3543,#08151d);padding:24px 0}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<div id="bar" role="status"><div class="in" id="barT">Ouverture de ton espace…</div></div>
+
+<section id="login" hidden><div class="in" style="display:grid;place-items:center;min-height:80vh"><div class="pan" style="max-width:460px"><h1>BetterSelf</h1><p style="margin:12px 0 20px" id="loginT">Tes quêtes du jour, six piliers à faire progresser et un défi avec un ami.</p><button class="main" id="loginB">Continuer avec Discord</button><p class="err" id="loginE" role="alert"></p></div></div></section>
+<main hidden>
+<section id="aujourdhui">
+<style>
+#hud{display:grid;gap:16px;padding-top:16px;grid-template-columns:minmax(0,1fr);align-items:stretch}
+#core{display:block;width:100%;max-width:520px;margin:auto}#core text{font-family:'Chakra Petch',sans-serif;font-size:20px;font-weight:700;fill:var(--ink);text-anchor:middle}
+#core .spin{transform-origin:260px 200px;animation:sp 60s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.pan{display:flex;flex-direction:column;justify-content:center}#info{gap:14px}#info p{margin:0}
+#sea{display:grid;grid-template-columns:repeat(12,1fr);gap:4px}#sea i{height:16px;background:var(--field)}#sea i.p{background:var(--acc)}#sea i.n{background:var(--gold)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.seg button{padding:8px 4px}
+fieldset{border:0;padding:0;margin:0 0 16px}legend{font-weight:700;padding:0;margin-bottom:8px}
+#sugP{color:var(--gold);font-weight:700}#sug{font:400 clamp(34px,3.4vw,40px)/1 'VT323','Chakra Petch',system-ui,sans-serif;margin:4px 0 16px}
+@media(min-width:660px){#hud{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#info{grid-column:1/-1}}
+@media(min-width:1060px){#hud{grid-template-columns:minmax(0,3fr) minmax(0,5fr) minmax(0,4fr)}#info{grid-column:auto}}
+</style>
+<div class="in" id="hud">
+<div class="pan" id="info"><h1 id="date">Aujourd'hui</h1><p id="seaLine"></p><div id="sea" aria-hidden="true"></div><p class="mute small" id="xpL"></p></div>
+<svg id="core" viewBox="0 0 520 400" role="img" aria-labelledby="xpL"></svg>
+<div class="pan">
+<fieldset><legend>J'ai combien de temps ?</legend><div class="seg" id="segT"><button data-t="5">5 min</button><button data-t="20">20 min</button><button data-t="60">60 min</button></div></fieldset>
+<fieldset><legend>Avec quelle énergie ?</legend><div class="seg" id="segE"><button data-e="0">À plat</button><button data-e="1">Correct</button><button data-e="2">En feu</button></div></fieldset>
+<div aria-live="polite"><div id="sugP"></div><div id="sug"></div>
+<div class="row"><button class="main" data-a="sugAdd">Accepter la quête</button><button data-a="sugDone">C'est fait</button><button class="plain" data-a="sugNext">Autre idée</button></div></div>
+</div></div>
+<div class="in cols">
+<div><h2>Quêtes du jour</h2><p class="mute" id="qCount"></p>
+<div id="qList"></div>
+<form id="qForm" class="row" style="margin-top:14px"><input id="qText" class="grow" style="width:auto" maxlength="120" aria-label="Nouvelle quête" placeholder="Marcher jusqu'au parc"><select id="qPil" aria-label="Pilier" style="width:auto"></select><button>Ajouter</button></form>
+<p class="err" id="qErr" role="alert"></p>
+<div class="row"><button class="plain" data-a="carry" id="carry">Reprendre les quêtes d'hier</button><button data-a="rest" id="rest">Journée de repos</button></div></div>
+<div><h2>Une ligne pour toi</h2>
+<label class="f">Ce que je retiens d'aujourd'hui<textarea id="note" maxlength="2000"></textarea></label>
+<label class="f">Ma gratitude<textarea id="grat" maxlength="1000"></textarea></label>
+<p class="mute small">S'enregistre tout seul. Ton partenaire ne voit pas ces lignes. La personne qui gère la base de données pourrait techniquement les lire.</p></div>
+</div>
+</section>
+
+<section id="duo" hidden>
+<style>
+.big{font:400 60px/.9 'VT323','Chakra Petch',system-ui,sans-serif}.days{display:grid;grid-template-columns:minmax(52px,92px) repeat(7,1fr);gap:6px;align-items:center;text-align:center}.days b{text-align:left;overflow:hidden;text-overflow:ellipsis}
+.d{height:38px;border-radius:2px;background:var(--field);display:grid;place-items:center;font-weight:700}.d.on{background:var(--acc);color:var(--on)}
+.kudo{border:1.5px solid var(--gold);color:var(--gold);background:#1c1705;font-weight:700;padding:14px 16px;border-radius:3px;margin:0 0 18px;max-width:none;overflow-wrap:anywhere}
+</style>
+<div class="top"><div class="in"><h1>Duo</h1><p id="duoLine" style="margin:8px 0 0"></p></div></div>
+<div class="in" id="join" style="margin-block:16px;width:min(1208px,calc(100% - 32px))"><h2>Entre dans le duo</h2><p>Choisis le nom que ton partenaire verra. Il verra aussi ton nombre de quêtes par jour, ton engagement de la semaine et ta part du défi. Rien d'autre.</p>
+<form id="joinF" class="row"><input id="joinN" class="grow" style="width:auto;max-width:320px" maxlength="30" aria-label="Ton prénom ou surnom" placeholder="Ton prénom"><button class="main" id="joinB">Créer mon duo</button></form><p class="err" id="joinE" role="alert"></p></div>
+<div id="duoIn" hidden><div class="in" id="inv" hidden style="padding-top:16px"><div class="pan"><h2>Invite ton partenaire</h2><p>Envoie-lui ce lien. Il sert une seule fois et expire après 7 jours.</p><div class="row"><input id="invL" class="grow" style="width:auto" readonly aria-label="Lien d'invitation"><button class="main" data-a="invCopy" id="invC">Copier le lien</button><button data-a="invNew" id="invN">Créer un nouveau lien</button></div></div></div>
+<div class="in cols">
+<div>
+<p class="kudo" id="kudo" hidden></p>
+<div id="chal"></div>
+<form id="chalF" hidden><h2>Nouveau défi à deux</h2>
+<div class="row" style="margin-bottom:14px" id="presets"></div>
+<label class="f">Le défi<input id="cT" maxlength="80" placeholder="Marcher 60 km à deux"></label>
+<div class="row" style="align-items:end"><label class="f grow">Objectif<input id="cG" inputmode="decimal" placeholder="60"></label><label class="f grow">Unité<input id="cU" maxlength="16" placeholder="km"></label><label class="f grow">Durée en jours<input id="cD" inputmode="numeric" value="14"></label></div>
+<div class="row"><button class="main">Lancer le défi</button><button type="button" class="plain" data-a="chalCancel" id="chalX">Annuler</button></div><p class="err" id="cE" role="alert"></p></form>
+</div>
+<div><h2>Cette semaine</h2><div class="days" id="days"></div><p class="mute small" style="margin-top:8px">Nombre de quêtes faites. R : journée de repos.</p>
+<h3 style="margin:24px 0 10px">Nos engagements</h3>
+<label class="f">Le mien cette semaine<input id="cm" maxlength="160" placeholder="Trois marches avant dimanche"></label>
+<label class="item" id="cmDoneL"><input type="checkbox" id="cmDone"><span>C'est fait</span></label>
+<div id="pCommit" style="margin-top:14px"></div>
+<div id="cheer" style="margin-top:22px"><h3 style="margin-bottom:10px">Envoyer un encouragement</h3><div class="row"><button data-k="Bien joué, continue !">Bien joué</button><button data-k="On lâche pas, il reste du temps.">On lâche pas</button><button data-k="Repose-toi, ça compte aussi.">Repose-toi</button></div></div>
+</div></div>
+<div class="in" style="padding-bottom:32px"><details><summary style="cursor:pointer;font-weight:700;min-height:44px">Ce que je partage</summary>
+<p>Ces piliers comptent dans ton nombre de quêtes visible. Finances, Famille et ton journal ne sont jamais partagés.</p><div id="share" class="row" style="gap:20px"></div>
+<p style="margin-top:20px"><button data-a="leave" id="leaveB">Quitter le duo</button> <span class="mute small">Tes parts du défi seront effacées.</span></p></details></div></div>
+</section>
+
+<section id="semaine" hidden>
+<div class="top"><div class="in"><h1>Ma semaine</h1><div class="row" style="margin-top:12px"><button data-a="wkPrev" aria-label="Semaine précédente">←</button><b id="wkL"></b><button data-a="wkNext" id="wkN" aria-label="Semaine suivante">→</button></div></div></div>
+<div class="in cols"><div><p><span class="big" id="wkTot"></span> <span id="wkSub"></span></p><div id="wkBars"></div><h3 style="margin:26px 0 8px">Mes lignes de la semaine</h3><div id="wkNotes"></div></div>
+<div><h2>Revue en 10 minutes</h2>
+<label class="f">Qu'est-ce qui a bien marché ?<textarea id="good" maxlength="2000"></textarea></label>
+<label class="f">Qu'est-ce que je change ?<textarea id="change" maxlength="2000"></textarea></label>
+<label class="f" id="nxL">Mon engagement pour la semaine d'après<input id="nx" maxlength="160" placeholder="Une seule chose"></label><p class="mute small" id="nxH"></p></div></div>
+</section>
+
+<section id="saison" hidden>
+<div class="top"><div class="in"><h1>Ma saison</h1><p style="margin:8px 0 0">Douze semaines, un objectif, deux piliers en focus. Les quatre autres restent en mode maintien.</p></div></div>
+<div class="in cols"><form id="seaF"><label class="f">Mon objectif de saison<input id="sG" maxlength="120" placeholder="Courir 5 km sans arrêter"></label><label class="f">Début<input id="sS" type="date"></label>
+<fieldset><legend>Mes deux piliers en focus</legend><div id="sF" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px"></div></fieldset><button class="main">Enregistrer ma saison</button><p class="err" id="sE" role="alert"></p></form>
+<div><h2>Mes idées d'actions</h2><p class="mute">C'est là que pige le bouton « J'ai combien de temps ».</p>
+<form id="aF"><label class="f">Nouvelle action<input id="aT" maxlength="100" placeholder="Pratiquer un accord de guitare"></label><div class="row"><select id="aP" aria-label="Pilier" class="grow" style="width:auto"></select><select id="aM" aria-label="Temps" style="width:auto"><option value="5">5 min</option><option value="20" selected>20 min</option><option value="60">60 min</option></select><select id="aE" aria-label="Énergie demandée" style="width:auto"><option value="0">À plat</option><option value="1" selected>Correct</option><option value="2">En feu</option></select><button>Ajouter</button></div><p class="err" id="aErr" role="alert"></p></form>
+<label class="f">Voir le pilier<select id="aV"></select></label><div id="aL"></div></div>
+<div><h2>Mon compte</h2><p class="mute" id="who"></p><div class="row"><button data-a="export">Exporter mes données</button><button data-a="logout">Me déconnecter</button></div></div></div>
+</section>
+</main>
+<nav aria-label="Sections" hidden><div class="in"><a href="#aujourdhui">Aujourd'hui</a><a href="#duo">Duo</a><a href="#semaine">Semaine</a><a href="#saison">Saison</a></div></nav>
+<div id="toast" role="status" hidden><span></span><button data-a="undo">Annuler</button></div>
+
+<script src="/supabase.js"></script>
+<script src="/config.js"></script>
+<script src="/store.js"></script>
+<script src="/app.js"></script>
+</body></html>
