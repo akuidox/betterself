@@ -45,7 +45,7 @@ nav a[aria-current]{color:var(--acc);border-color:var(--acc)}
 </style></head><body>
 <div id="bar" role="status"><div class="in" id="barT">Ouverture de ton espace…</div></div>
 
-<section id="login" hidden><div class="in" style="display:grid;place-items:center;min-height:80vh"><div class="pan" style="max-width:460px"><h1>BetterSelf</h1><p style="margin:12px 0 20px" id="loginT">Tes quêtes du jour, six piliers à faire progresser et un défi avec un ami.</p><button class="main" id="loginB">Continuer avec Discord</button><button class="lang plain" style="margin-top:8px;align-self:center">EN</button><p class="err" id="loginE" role="alert"></p></div></div></section>
+<section id="login" hidden><div class="in" style="display:grid;place-items:center;min-height:80vh"><div class="pan" style="max-width:460px"><h1>BetterSelf</h1><p style="margin:12px 0 20px" id="loginT">Tes quêtes du jour, six piliers à faire progresser et un défi avec un ami.</p><form id="loginF" novalidate style="display:grid;gap:10px"><label class="f" style="margin:0">Courriel<input id="loginM" type="email" autocomplete="email" required maxlength="254"></label><label class="f" style="margin:0">Mot de passe<input id="loginP" type="password" autocomplete="current-password" required minlength="10" maxlength="72"></label><button class="main" id="loginB">Me connecter</button><button type="button" id="signB">Créer mon compte</button></form><button class="lang plain" style="margin-top:8px;align-self:center">EN</button><p class="err" id="loginE" role="alert"></p></div></div></section>
 <main hidden>
 <section id="aujourdhui">
 <style>

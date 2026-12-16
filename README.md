@@ -15,12 +15,15 @@ Site statique (aucune étape de build), avec Supabase pour les comptes et les do
 1. Crée un projet, dans une région canadienne si elle est offerte.
 2. Ouvre **SQL Editor**, colle tout `supabase/schema.sql` et exécute-le une fois.
 
-### 2. Connexion Discord
-1. Dans Supabase, **Authentication > Sign In / Providers > Discord** : copie la *Callback URL*.
-2. Sur <https://discord.com/developers>, crée une application. Dans **OAuth2 > Redirects**, ajoute cette adresse.
-3. Copie le *Client ID* et le *Client Secret* de Discord dans Supabase, puis active Discord.
+### 2. Connexion par courriel
+Dans Supabase, **Authentication > Sign In / Providers > Email** :
 
-Le *Client Secret* va seulement dans Supabase, jamais dans ce dépôt.
+1. Laisse **Email** activé.
+2. Désactive **Confirm email** pour commencer. L'envoi de courriels inclus avec Supabase est très limité et peut bloquer ton ami.
+3. Mets **Minimum password length** à 10, comme l'app.
+4. Si l'option est offerte, active **Prevent use of leaked passwords**.
+
+Pour réactiver la confirmation plus tard, branche d'abord un vrai fournisseur de courriels (SMTP) dans Supabase.
 
 ### 3. Configuration
 Dans `public/config.js`, mets l'adresse du projet et sa clé **publishable** (ou `anon`).
@@ -43,9 +46,11 @@ Dans Supabase, **Authentication > URL Configuration** :
 - *Site URL* : l'adresse finale, par exemple `https://hub.exemple.com`
 - *Redirect URLs* : la même adresse avec `/` à la fin, plus celle en `.workers.dev` si tu l'utilises
 
+Ces adresses servent aux liens envoyés par courriel, par exemple la confirmation de compte.
+
 ### 6. Test à deux
 1. Connecte-toi, ouvre **Duo**, entre ton nom et envoie le lien d'invitation.
-2. Une fois les deux comptes créés, ferme les nouvelles inscriptions dans les réglages d'authentification de Supabase.
+2. Une fois les deux comptes créés, ferme les nouvelles inscriptions : **Authentication > Sign In / Providers**, désactive **Allow new users to sign up**. Sans ça, n'importe qui qui trouve l'adresse peut se créer un compte. Il ne verrait aucune de vos données, mais il pourrait utiliser l'app.
 
 ## Confidentialité
 Les règles RLS empêchent ton partenaire de lire ton journal, tes quêtes et ta saison. Il voit ton nom, ton nombre
