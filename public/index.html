@@ -95,7 +95,7 @@ body:has(#aujourdhui:not([hidden])){padding-bottom:0}
 <div class="in cols">
 <div><h2>Quêtes du jour</h2><p class="mute" id="qCount"></p>
 <div id="qList"></div>
-<form id="qForm" class="row" style="margin-top:14px"><input id="qText" class="grow" style="width:auto" maxlength="120" aria-label="Nouvelle quête" placeholder="Marcher jusqu'au parc"><select id="qPil" aria-label="Pilier" style="width:auto"></select><span class="row" style="gap:6px"><input id="qMin" type="number" min="1" max="600" value="20" aria-label="Minutes" style="width:76px">min</span><button>Ajouter</button></form>
+<form id="qForm" class="row" style="margin-top:14px"><input id="qText" class="grow" style="width:auto" maxlength="120" aria-label="Nouvelle quête" placeholder="Marcher jusqu'au parc"><select id="qPil" aria-label="Pilier" style="width:auto"></select><span class="row" style="gap:6px"><input id="qMin" type="number" min="1" max="600" value="20" aria-label="Minutes" style="width:76px">min</span><button value="todo">Ajouter</button><button value="done" title="Pour une activité déjà faite aujourd'hui">Déjà fait</button></form>
 <p class="err" id="qErr" role="alert"></p>
 <div class="row"><button class="plain" data-a="carry" id="carry">Reprendre les quêtes d'hier</button><button data-a="rest" id="rest">Journée de repos</button></div></div>
 <div><h2>Une ligne pour toi</h2>
