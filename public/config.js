@@ -3,5 +3,5 @@
 // Ne mets JAMAIS ici la clé secrète (« secret » ou « service_role »).
 window.CONFIG = {
   url: '',  // https://xxxxxxxx.supabase.co
-  key: ''   // sb_publishable_...
+  key: 'sb_publishable_3ExtpOgjrHNZC3bEu5q2Qg_VEJ37QcI'
 };
